@@ -2,11 +2,11 @@
 
 一个窗口下载抖音、小红书和 B站视频。Mac 与 Windows 使用相近的界面和四步抖音首次设置，各平台分别打包运行组件；用户无需安装 Python 或运行命令行。
 
-> 发布状态：Mac 版已在 Apple 芯片 Mac 上实测抖音、小红书和 B站，准备作为测试版发布。Windows 源码已收录并补上 FFmpeg 调用，但修订后的 EXE 尚未在 Windows 上编译和实测，因此暂不发布 Windows 包。Mac 包目前仅做临时签名，未使用 Developer ID 公证；其他 Mac 的首次打开可能被系统拦截。
+> 发布状态：Mac 版已在 Apple 芯片 Mac 上实测抖音、小红书和 B站，准备作为测试版发布。Windows x64 测试版已发布。该版本通过 Windows 启动检查，并实测抖音、小红书和 B 站下载。Mac 包目前仅做临时签名，未使用 Developer ID 公证；其他 Mac 的首次打开可能被系统拦截。
 
 ## 普通用户从哪里下载
 
-发布完成后，请到仓库右侧的 **Releases** 下载对应文件。Windows 版在完成实测后另行发布：
+Windows 测试包及 SHA-256 校验文件可从 [Windows x64 测试版](https://github.com/walizhou/unified-video-downloader/releases/tag/windows-v0.1.0-beta.1) 下载。各系统的包名和使用方法如下。
 
 | 系统 | 下载文件 | 使用方法 |
 | --- | --- | --- |
