@@ -1,0 +1,43 @@
+name: Windows smoke test
+on:
+  push:
+    branches: [test/windows-release]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and inspect Windows package
+        shell: powershell
+        run: |
+          ./scripts/build-windows.ps1
+          $zip = 'dist/VideoDownloader-Windows-x64.zip'
+          Expand-Archive $zip -DestinationPath smoke
+          foreach ($name in @('VideoDownloader.exe','yt-dlp.exe','ffmpeg.exe','ffprobe.exe','DouK/DouK-Downloader.exe','LICENSE')) {
+            if (-not (Test-Path "smoke/$name" -PathType Leaf)) { throw "Missing $name" }
+          }
+          if (Get-ChildItem smoke -Recurse -Force | Where-Object { $_.Name -match '^(Volume|cookies?\.txt)$|\.(db|log|mp4)$' }) { throw 'Unexpected runtime data in package' }
+          & ./smoke/yt-dlp.exe --version
+          if ($LASTEXITCODE) { throw 'yt-dlp failed' }
+          & ./smoke/ffmpeg.exe -version
+          if ($LASTEXITCODE) { throw 'FFmpeg failed' }
+          $app = Start-Process ./smoke/VideoDownloader.exe -PassThru
+          try {
+            $deadline = (Get-Date).AddSeconds(15)
+            do {
+              Start-Sleep -Milliseconds 250
+              $app.Refresh()
+              if ($app.HasExited) { throw "Application exited: $($app.ExitCode)" }
+            } until ($app.MainWindowHandle -ne 0 -or (Get-Date) -ge $deadline)
+            if ($app.MainWindowHandle -eq 0) { throw 'No main window appeared' }
+          } finally {
+            if (-not $app.HasExited) { Stop-Process -Id $app.Id }
+          }
+          (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant() | Set-Content "$zip.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows-x64-smoke-tested
+          path: dist/VideoDownloader-Windows-x64.zip*
