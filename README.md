@@ -4,7 +4,11 @@
 
 > 发布状态：Mac 版已在 Apple 芯片 Mac 上实测抖音、小红书和 B站，准备作为测试版发布。Windows x64 测试版已发布。该版本通过 Windows 启动检查，并实测抖音、小红书和 B 站下载。Mac 包目前仅做临时签名，未使用 Developer ID 公证；其他 Mac 的首次打开可能被系统拦截。
 
-## 普通用户从哪里下载
+## 直接下载
+
+**[下载 Windows 10/11 x64 测试版（ZIP）](https://github.com/walizhou/unified-video-downloader/releases/download/windows-v0.1.0-beta.1/VideoDownloader-Windows-x64.zip)**。完整解压后双击 `VideoDownloader.exe`。
+
+[查看全部发布版本（Windows 和 Mac）](https://github.com/walizhou/unified-video-downloader/releases)
 
 Windows 测试包及 SHA-256 校验文件可从 [Windows x64 测试版](https://github.com/walizhou/unified-video-downloader/releases/tag/windows-v0.1.0-beta.1) 下载。各系统的包名和使用方法如下。
 
