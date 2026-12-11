@@ -1,0 +1,37 @@
+name: Publish verified Windows x64 build
+on:
+  push:
+    branches: [test/windows-release]
+    paths: [.github/workflows/publish-windows.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Windows-x64-smoke-tested
+          run-id: 48706261487
+          github-token: ${{ github.token }}
+      - name: Verify tested archive and publish pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          package=VideoDownloader-Windows-x64.zip
+          expected=$(tr -d '\r\n' < "$package.sha256")
+          [[ "$expected" =~ ^[0-9a-f]{64}$ ]]
+          printf '%s  %s\n' "$expected" "$package" | tee SHA256SUMS.txt | sha256sum -c -
+          gh release create windows-v0.1.0-beta.1 "$package" SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" \
+            --target f5b16480ef5ff28e454dd724f3d715f23147f588 \
+            --title '视频下载器 Windows x64 测试版' \
+            --prerelease --latest=false --notes-file - <<'NOTES'
+          ## Windows 10/11 x64
+          下载并完整解压压缩包，双击 `VideoDownloader.exe`。抖音首次使用请通过窗口内的“抖音首次设置”导入本地登录文件。
+          
+          该包通过 Windows 自动构建和启动检查，抖音、小红书和 B 站均已在 Windows 上实测下载成功。程序未做代码签名。压缩包的 SHA-256 见 `SHA256SUMS.txt`。
+          NOTES
